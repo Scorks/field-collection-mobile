@@ -1,12 +1,24 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, Button } from 'react-native';
+
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+
+// import all pages
+import HomeScreen from './pages/HomeScreen';
+import ShippingInstructions from './pages/ShippingInstructions';
+import ReportIssueScreen from './pages/ReportIssueScreen'
+
+const Stack = createNativeStackNavigator(); // provides a way for app to transition between screens where each new screen is placed on top of a stack
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <NavigationContainer>
+      <Stack.Navigator initialRouteName="Home">
+        <Stack.Screen name="Home" component={HomeScreen} />
+        <Stack.Screen name="ShippingInstructions" component={ShippingInstructions} />
+        <Stack.Screen name="ReportIssue" component={ReportIssueScreen} />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
 
@@ -17,4 +29,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  home: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center'
+  }
 });
