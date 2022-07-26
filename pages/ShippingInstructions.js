@@ -1,29 +1,84 @@
-import { StyleSheet, Text, View, Button } from 'react-native';
+import React from 'react';
+import { SafeAreaView, View, Text, StyleSheet, ScrollView, cardContainer } from 'react-native';
 
-function ShippingInstructions({ navigation }) { // navigation prop is passed in to every screen component
-    return (
-      <View style={styles.home}>
-        <Text>Shipping Instructions!</Text>
-        <Button
-          title="Go to Home"
-          onPress={() => navigation.navigate('Home')}
-        />
-      </View>
-    );
-  }
+/*
+  Screen presenting user with relevent shipping information
+  This information should only be viewable for logged-in users
+*/
 
-  const styles = StyleSheet.create({
-    container: {
-      flex: 1,
-      backgroundColor: '#fff',
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    home: {
-      flex: 1,
-      alignItems: 'center',
-      justifyContent: 'center'
-    }
-  });
+function ShippingInstructions({ navigation }) {
+  return (
+    <SafeAreaView style={styles.screen}>
+      <Text style={styles.title}>Shipping Procedure</Text>
+      <ScrollView>
+        <View style={styles.cardContainer}>
+          <Text style={styles.textNumber}>1.</Text>
+          <Text style={styles.textBody}>
+            Mite samples should consist of plant host leaves and mites (at least
+            100 adult females).
+          </Text>
+        </View>
+        <View style={styles.cardContainer}>
+          <Text style={styles.textNumber}>2.</Text>
+          <Text style={styles.textBody}>
+            Leaves with mites should be placed in the Ziploc bag with a wet (but
+            not dripping) paper towel. Do not overstuff the bag.
+          </Text>
+        </View>
+        <View style={styles.cardContainer}>
+          <Text style={styles.textNumber}>3.</Text>
+          <Text style={styles.textBody}>
+            In hot weather, sample should be shipped with a cold ice-pack to keep
+            mites alive.
+          </Text>
+        </View>
+      </ScrollView>
+    </SafeAreaView>
+  );
+};
 
-  export default ShippingInstructions;
+export const screenOptions = {
+  headerTitle: '',
+  headerTransparent: true,
+  headerTintColor: 'grey',
+};
+
+const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+    backgroundColor: '#071e22',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  title: {
+    marginTop: '20%',
+    marginLeft: '5%',
+    width: '100%',
+    padding: 3,
+    textAlign: 'left',
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: 'white',
+  },
+  cardContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    backgroundColor: '#1d7874',
+    borderRadius: 25,
+    padding: '5%',
+    width: '90%',
+    height: 125,
+    margin: '5%',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  textNumber: {
+    color: '#f4c095',
+    marginRight: 5,
+  },
+  textBody: {
+    color: 'white',
+  },
+});
+
+export default ShippingInstructions;
