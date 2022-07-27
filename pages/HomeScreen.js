@@ -14,7 +14,7 @@ function HomeScreen({ navigation }) { // navigation prop is passed in to every s
             <View>
             <TouchableOpacity
                 style={styles.scanningButton}
-                onPress={() => navigation.navigate('ShippingInstructions')}>
+                onPress={() => navigation.navigate('BarcodeScanner')}>
                 <Text style={{color: 'white', fontWeight: 'bold'}}> Scan Sample </Text>
                 </TouchableOpacity>
             </View>
