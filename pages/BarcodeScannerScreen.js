@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { StyleSheet, Text, View, Button, Dimensions, SafeAreaView } from 'react-native';
-import { DEVICE_WIDTH } from '../constants/Screen';
+import { StyleSheet, Text, View, Dimensions, SafeAreaView } from 'react-native';
+import { useSelector, useDispatch } from 'react-redux';
 import { BarCodeScanner } from 'expo-barcode-scanner';
 
 import NextButton from '../components/NextButton';
+import * as surveyActions from '../store/actions/survey';
+import Colors from '../constants/Colors';
 
 const screenWidth = Dimensions.get('window').width;
 
@@ -11,6 +13,8 @@ function BarcodeScannerScreen({ navigation }) { // navigation prop is passed in 
 
   const [hasPermission, setHasPermission] = useState(null);
   const [scanned, setScanned] = useState(false);
+  const [scannedData, setScannedData] = useState(null); // for getting the scanned data as a state (redux)
+  const dispatch = useDispatch(); // for dipatching actions to the store (redux)
 
     useEffect(() => {
       (async () => {
@@ -21,15 +25,27 @@ function BarcodeScannerScreen({ navigation }) { // navigation prop is passed in 
 
     const handleBarCodeScanned = ({ type, data }) => {
       setScanned(true);
-      alert(`Bar code with type ${type} and data ${data} has been scanned!`);
+      setScannedData(data);
+      //alert('Success! Barcode with type ${type} and data ${data} has been scanned!');
     };
   
     if (hasPermission === null) {
-      return <Text>Requesting for camera permission</Text>;
+      return <Text>Requesting for camera permission...</Text>;
     }
     if (hasPermission === false) {
-      return <Text>No access to camera</Text>;
+      return <Text>No access to camera...</Text>;
     }
+
+    //navigation to next screen
+    const handleNavigation = () => {
+      if (scanned) {
+        //need to access the method from the action file
+        dispatch(surveyActions.addInformation({ barcode: scannedData }));
+        return navigation.navigate('Input');
+      } else {
+        return undefined;
+      }
+    };
 
     return (
       <SafeAreaView style={styles.container}>
@@ -45,18 +61,27 @@ function BarcodeScannerScreen({ navigation }) { // navigation prop is passed in 
         <View style={styles.barcodeFrame}></View>
         {scanned && (
         // query database here to check if scanned data is empty
-        <NextButton buttonName='Retake!' title={'Tap to Scan Again!'}
-        onPress={() => setScanned(false)} />
+        <NextButton buttonName='Retake!'
+        onPress={() => setScanned(false)} isDisabled={!scanned}
+        />
       )}
 
       {scanned && (
-      <NextButton buttonName='Use!' nextArrow='True'
-        onPress={() => navigation.navigate('ReportIssue')}/>
+      <NextButton buttonName='Use this Barcode!' nextArrow='True'
+                  onPress={handleNavigation} isDisabled={!scanned}
+        //onPress={() => navigation.navigate('ReportIssue')}
+        />
       )}
 
       </SafeAreaView>
     );
-  }
+  };
+
+  export const screenOptions = {
+    headerTitle: '',
+    headerTransparent: true,
+    headerTintColor: Colors.templateLightGreen,
+  };
 
   const styles = StyleSheet.create({
     container: {
@@ -66,7 +91,7 @@ function BarcodeScannerScreen({ navigation }) { // navigation prop is passed in 
     instructionalTextContainer: {
       flex: 1,
       justifyContent: 'flex-end',
-      padding: 20,
+      padding: 60,
       marginBottom: '20%',
     },
     instructionText: {

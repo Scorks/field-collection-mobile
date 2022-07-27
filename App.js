@@ -2,25 +2,44 @@ import { StyleSheet, Text, View, Button } from 'react-native';
 
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { createStore, combineReducers, applyMiddleware } from 'redux';
+import { Provider } from 'react-redux';
 
 // import all pages
 import HomeScreen from './pages/HomeScreen';
 import ShippingInstructions from './pages/ShippingInstructions';
 import ReportIssueScreen from './pages/ReportIssueScreen'
 import BarcodeScannerScreen from './pages/BarcodeScannerScreen';
+import InputScreen from './pages/InputScreen';
+
+// redux imports
+import surveyReducer from './store/reducers/survey';
+import authReducer from './store/reducers/auth';
+import multipleChoiceReducer from './store/reducers/multipleChoice';
+
+const rootReducer = combineReducers({
+  survey: surveyReducer,
+  auth: authReducer,
+  mc: multipleChoiceReducer,
+});
 
 const Stack = createNativeStackNavigator(); // provides a way for app to transition between screens where each new screen is placed on top of a stack
 
+const store = createStore(rootReducer); //remove the composeWithDevTools on deployment
+
 export default function App() {
   return (
+    <Provider store={store}>
     <NavigationContainer>
       <Stack.Navigator initialRouteName="Home">
         <Stack.Screen name="Home" component={HomeScreen} />
         <Stack.Screen name="BarcodeScanner" component={BarcodeScannerScreen} />
+        <Stack.Screen name="Input" component={InputScreen} />
         <Stack.Screen name="ShippingInstructions" component={ShippingInstructions} />
         <Stack.Screen name="ReportIssue" component={ReportIssueScreen} />
       </Stack.Navigator>
     </NavigationContainer>
+    </Provider>
   );
 }
 
