@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { StyleSheet, Text, View, Button, Dimensions } from 'react-native';
+import { StyleSheet, Text, View, Button, Dimensions, SafeAreaView } from 'react-native';
 import { DEVICE_WIDTH } from '../constants/Screen';
 import { BarCodeScanner } from 'expo-barcode-scanner';
+
+import NextButton from '../components/NextButton';
 
 const screenWidth = Dimensions.get('window').width;
 
@@ -30,68 +32,55 @@ function BarcodeScannerScreen({ navigation }) { // navigation prop is passed in 
     }
 
     return (
-      <View style={styles.home}>
+      <SafeAreaView style={styles.container}>
         <BarCodeScanner
         onBarCodeScanned={scanned ? undefined : handleBarCodeScanned}
         style={StyleSheet.absoluteFillObject}
         />
-        {scanned && <Button title={'Tap to Scan Again'} onPress={() => setScanned(false)} />}
-      </View>
+
+        <View style={styles.instructionalTextContainer}>
+          <Text style={styles.instructionText}>Please scan the barcode below...</Text>
+        </View>
+
+        <View style={styles.barcodeFrame}></View>
+        {scanned && (
+        // query database here to check if scanned data is empty
+        <NextButton buttonName='Retake!' title={'Tap to Scan Again!'}
+        onPress={() => setScanned(false)} />
+      )}
+
+      {scanned && (
+      <NextButton buttonName='Use!' nextArrow='True'
+        onPress={() => navigation.navigate('ReportIssue')}/>
+      )}
+
+      </SafeAreaView>
     );
   }
 
   const styles = StyleSheet.create({
-    home: {
-      flex: 1,
-      backgroundColor: '#071e22',
-      alignItems: 'center',
-      justifyContent: 'center',
-      width: screenWidth,
-    },
-    text: {
-        flex:1,
-        fontSize: 50,
-        color: 'white',
-        fontWeight: 'bold',
-        padding: 30
-
-    },
     container: {
-        flex: 2,
-        flexDirection: 'row',
-        backgroundColor: '#071e22',
-        alignItems: 'center',
-        justifyContent: 'center',
-        width: "100%",
+      flex: 1,
+      backgroundColor: 'white',
     },
-    issuesButton: {
-        flex:1,
-        alignItems: 'center',
-        backgroundColor: '#679289',
-        padding: 10,
-        marginLeft: 10,
-        marginRight: 10,
-        elevation: 20,
-        borderRadius: 20,
+    instructionalTextContainer: {
+      flex: 1,
+      justifyContent: 'flex-end',
+      padding: 20,
+      marginBottom: '20%',
     },
-    shippingButton: {
-        flex:1,
-        alignItems: 'center',
-        backgroundColor: '#f4c095',
-        padding: 10,
-        marginLeft: 10,
-        marginRight: 10,
-        elevation: 20,
-        borderRadius: 20,
+    instructionText: {
+      fontSize: 20,
+      fontWeight: '300',
+      color: 'white',
     },
-    scanningButton: {
-        alignItems: 'center',
-        backgroundColor: '#ee2e31',
-        padding: 30,
-        marginLeft: 10,
-        marginRight: 10,
-        elevation: 20,
-        borderRadius: 20,
+    barcodeFrame: {
+      flex: 3,
+      borderColor: 'white',
+      borderWidth: 3,
+      marginBottom: '40%',
+      marginHorizontal: '8%',
+      maxHeight: '15%',
     },
   });
 
