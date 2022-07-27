@@ -1,9 +1,19 @@
 import { StyleSheet, Text, View, TouchableOpacity, Image, Dimensions } from 'react-native';
+//import { GermaniaOne_400Regular } from '@expo-google-fonts/germania-one'
+//import { useFonts} from 'expo-font'
 import { DEVICE_WIDTH } from '../constants/Screen';
 
 const screenWidth = Dimensions.get('window').width;
 
 function HomeScreen({ navigation }) { // navigation prop is passed in to every screen component
+  /*
+  let[fontsLoaded, error] = useFonts({GermaniaOne_400Regular});
+
+  if (!fontsLoaded) {
+    return <AppLoading />
+  }
+  */
+
     return (
       <View style={styles.home}>
         <Text style={styles.text}>Welcome!</Text>
@@ -45,9 +55,9 @@ function HomeScreen({ navigation }) { // navigation prop is passed in to every s
     },
     text: {
         flex:1,
+        //fontFamily: 'GermaniaOne_400Regular',
         fontSize: 50,
         color: 'white',
-        fontWeight: 'bold',
         padding: 30
 
     },

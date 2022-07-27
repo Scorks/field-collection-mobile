@@ -252,7 +252,7 @@ function InputScreen(props) {
               id={'cultivar'}
               title={'Cultivar/Variety'}
               style={styles.sectionTitles}
-              placeHolderText={'A breif description of the cultivar...'}
+              placeHolderText={'A short description of the cultivar...'}
               modalText={'Can be a simple one line identification!'}
               handleInputForm={handleInputForm}
               initialValue={usePrevious ? presetState.cultivar : null}
@@ -261,9 +261,9 @@ function InputScreen(props) {
               id={'controlMethods'}
               title={'Previous Control Methods'}
               style={styles.sectionTitles}
-              placeHolderText={'A breif description of control methods...'}
+              placeHolderText={'A short description of control methods...'}
               modalText={
-                'Please include pesticides used and duration in the previous _ years'
+                'Please include pesticides used and duration in the previous x years'
               }
               handleInputForm={handleInputForm}
               initialValue={usePrevious ? presetState.controlMethods : null}
@@ -272,8 +272,8 @@ function InputScreen(props) {
               id={'hotspotDescription'}
               title={'Hotspot Description'}
               style={styles.sectionTitles}
-              placeHolderText={'A breif description of the hotspot...'}
-              modalText={'Try to include the ___'}
+              placeHolderText={'A short description of the hotspot...'}
+              modalText={'Try to include the ____'}
               handleInputForm={handleInputForm}
               initialValue={usePrevious ? presetState.hotspotDescription : null}
             />
