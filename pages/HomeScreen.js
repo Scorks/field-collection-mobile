@@ -44,7 +44,7 @@ function HomeScreen({ navigation }) { // navigation prop is passed in to every s
       </View>
     );
   }
-
+``
   const styles = StyleSheet.create({
     home: {
       flex: 1,

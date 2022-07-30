@@ -171,7 +171,7 @@ function InputScreen(props) {
           otherNotes: inputFormState.inputValues.otherNotes,
         })
       );
-      return props.navigation.navigate('Home');
+      return props.navigation.navigate('Camera');
     }
   };
 
@@ -354,11 +354,11 @@ const styles = StyleSheet.create({
     borderRadius: 5,
   },
   enabledPrevious: {
-    backgroundColor: Colors.primaryGreen,
+    backgroundColor: Colors.secondaryGreen,
     borderColor: Colors.white,
   },
   disabledPrevious: {
-    backgroundColor: Colors.secondaryGreen,
+    backgroundColor: Colors.primaryGreen,
     borderColor: Colors.primaryGreen,
   },
   sectionTitles: {

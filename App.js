@@ -11,6 +11,7 @@ import ShippingInstructions from './pages/ShippingInstructions';
 import ReportIssueScreen from './pages/ReportIssueScreen'
 import BarcodeScannerScreen from './pages/BarcodeScannerScreen';
 import InputScreen from './pages/InputScreen';
+import CameraScreen from './pages/CameraScreen';
 
 // redux imports
 import surveyReducer from './store/reducers/survey';
@@ -35,6 +36,7 @@ export default function App() {
         <Stack.Screen name="Home" component={HomeScreen} />
         <Stack.Screen name="BarcodeScanner" component={BarcodeScannerScreen} />
         <Stack.Screen name="Input" component={InputScreen} />
+        <Stack.Screen name="Camera" component={CameraScreen} />
         <Stack.Screen name="ShippingInstructions" component={ShippingInstructions} />
         <Stack.Screen name="ReportIssue" component={ReportIssueScreen} />
       </Stack.Navigator>
