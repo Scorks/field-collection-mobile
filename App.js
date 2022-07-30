@@ -18,6 +18,7 @@ import surveyReducer from './store/reducers/survey';
 import authReducer from './store/reducers/auth';
 import multipleChoiceReducer from './store/reducers/multipleChoice';
 import GeoLocationScreen from './pages/GeoLocationScreen';
+import SummaryScreen from './pages/SummaryScreen';
 
 const rootReducer = combineReducers({
   survey: surveyReducer,
@@ -39,6 +40,7 @@ export default function App() {
         <Stack.Screen name="Input" component={InputScreen} />
         <Stack.Screen name="Camera" component={CameraScreen} />
         <Stack.Screen name="GeoMap" component={GeoLocationScreen} />
+        <Stack.Screen name="Summary" component={SummaryScreen} />
         <Stack.Screen name="ShippingInstructions" component={ShippingInstructions} />
         <Stack.Screen name="ReportIssue" component={ReportIssueScreen} />
       </Stack.Navigator>
