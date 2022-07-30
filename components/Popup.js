@@ -47,7 +47,7 @@ const styles = StyleSheet.create({
   },
   modalView: {
     margin: 20,
-    backgroundColor: 'white',
+    backgroundColor: 'green',
     borderRadius: 20,
     padding: 35,
     alignItems: 'center',

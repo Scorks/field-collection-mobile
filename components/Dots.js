@@ -42,7 +42,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 5,
   },
   inactiveDot: {
-    backgroundColor: Colors.backgroundGrey,
+    backgroundColor: 'black',
     width: DEVICE_WIDTH / 30,
     height: DEVICE_WIDTH / 30,
     borderRadius: DEVICE_WIDTH / 60,

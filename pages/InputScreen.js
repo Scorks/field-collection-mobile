@@ -336,9 +336,9 @@ const styles = StyleSheet.create({
   },
   backgroundCard: {
     backgroundColor: Colors.backgroundGrey,
-    marginTop: Platform.OS === 'ios' ? '17%' : '25%',
-    borderTopLeftRadius: 25,
-    borderTopRightRadius: 25,
+    marginTop: Platform.OS === 'ios' ? '5%' : '0%', // 
+    borderTopLeftRadius: 0,
+    borderTopRightRadius: 0,
     overflow: 'hidden',
   },
   horizontalAlignment: {
