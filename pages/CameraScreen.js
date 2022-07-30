@@ -128,7 +128,7 @@ function CameraScreen(props) {
           images: imageRoll,
         })
       );
-      props.navigation.navigate('Location');
+      props.navigation.navigate('GeoMap');
     }
   };
 
@@ -147,7 +147,7 @@ function CameraScreen(props) {
           <TouchableOpacity onPress={() => setModalVisible(true)}>
             <View style={styles.stackContainer}>
               <Image
-                source={require('../assets/white_stack.png')}
+                source={require('../assets/image_stack.png')}
                 style={styles.stackImage}
               />
               {imageRoll[0] != null ? (
