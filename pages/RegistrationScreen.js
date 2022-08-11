@@ -2,6 +2,8 @@ import React, { Component } from 'react';
 import { StyleSheet, Text, View, TextInput, Button, Alert, ActivityIndicator, Image, Dimensions } from 'react-native';
 import firebase from '../database/firebase';
 
+import { getAuth, sendEmailVerification } from "firebase/auth";
+
 import { DEVICE_WIDTH } from '../constants/Screen';
 
 const screenWidth = Dimensions.get('window').width;
@@ -29,6 +31,7 @@ export default class Signup extends Component {
       this.setState({
         isLoading: true,
       })
+
       firebase
       .auth()
       .createUserWithEmailAndPassword(this.state.email, this.state.password)
@@ -36,6 +39,7 @@ export default class Signup extends Component {
         res.user.updateProfile({
           displayName: this.state.displayName
         })
+        
         console.log('User registered successfully!')
         this.setState({
           isLoading: false,
@@ -45,9 +49,18 @@ export default class Signup extends Component {
         })
         this.props.navigation.navigate('Login')
       })
-      .catch(error => this.setState({ errorMessage: error.message }))      
+      .catch((error) => {
+        Alert.alert(error.message)
+        this.setState({
+          isLoading: false,
+          displayName: '',
+          email: '', 
+          password: ''
+        })
+      });     
     }
   }
+
   render() {
     if(this.state.isLoading){
       return(

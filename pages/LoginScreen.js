@@ -41,7 +41,7 @@ export default class Login extends Component {
           email: '', 
           password: ''
         })
-        this.props.navigation.navigate('Home')
+        this.props.navigation.navigate('Dashboard')
       })
       .catch((error) => {
         Alert.alert('Incorrect username or password! Please try again.')
