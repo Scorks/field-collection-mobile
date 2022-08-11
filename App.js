@@ -6,6 +6,8 @@ import { createStore, combineReducers, applyMiddleware } from 'redux';
 import { Provider } from 'react-redux';
 
 // import all pages
+import RegistrationScreen from './pages/RegistrationScreen';
+import LoginScreen from './pages/LoginScreen';
 import HomeScreen from './pages/HomeScreen';
 import ShippingInstructions from './pages/ShippingInstructions';
 import ReportIssueScreen from './pages/ReportIssueScreen'
@@ -34,7 +36,9 @@ export default function App() {
   return (
     <Provider store={store}>
     <NavigationContainer>
-      <Stack.Navigator initialRouteName="Home">
+      <Stack.Navigator initialRouteName="Registration">
+        <Stack.Screen name="Registration" component={RegistrationScreen} />
+        <Stack.Screen name="Login" component={LoginScreen} />
         <Stack.Screen name="Home" component={HomeScreen} />
         <Stack.Screen name="BarcodeScanner" component={BarcodeScannerScreen} />
         <Stack.Screen name="Input" component={InputScreen} />
