@@ -117,6 +117,12 @@ function SummaryScreen(props) {
     //right here will dipatched final database call
     //JSON.stringify the state managed object
     let dateAndTime = new Date().toLocaleString();
+    console.log('userId: ', userID)
+    console.log('date/time: ', dateAndTime)
+    console.log('cultivar:', textCardState.summaryValues.cultivar)
+    console.log('control methods:', textCardState.summaryValues.controlMethods)
+    console.log('hotspot description:', textCardState.summaryValues.hotspotDescription)
+    console.log('other notes:', textCardState.summaryValues.otherNotes)
     dispatch(
       surveyActions.addInformation({
         user: userID,
@@ -302,7 +308,7 @@ function SummaryScreen(props) {
                 alignItems: 'center',
               }}
             >
-              <Text style={{ color: Colors.textGrey }}>
+              <Text style={{ color: Colors.white }}>
                 Your subimission was succesfully recorded!
               </Text>
             </View>
@@ -315,16 +321,6 @@ function SummaryScreen(props) {
                   marginHorizontal: 20,
                   width: '80%',
                   backgroundColor: Colors.darkPurple,
-                }}
-              />
-              <NextButton
-                buttonName={'Scan Again'}
-                isDisabled={false}
-                onPress={handleScanNavigation}
-                enabledStyle={{
-                  marginHorizontal: 20,
-                  width: '80%',
-                  backgroundColor: Colors.primaryGreen,
                 }}
               />
             </View>
@@ -441,7 +437,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   modalView: {
-    backgroundColor: Colors.popupGrey,
+    backgroundColor: Colors.templateDarkGreen,
     marginVertical: '40%',
     marginHorizontal: '20%',
     borderRadius: 20,
