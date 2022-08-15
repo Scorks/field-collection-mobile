@@ -60,8 +60,8 @@ export default class Login extends Component {
     return (
       <View style={styles.container}>
         <Image
-              style={{ width: DEVICE_WIDTH / 2, height: DEVICE_WIDTH / 2, alignSelf: 'center' }}
-              source={require('../assets/bugs/homeBug.png')}
+              style={{ width: DEVICE_WIDTH / 2, height: DEVICE_WIDTH / 2, alignSelf: 'center', resizeMode:'contain' }}
+              source={require('../assets/bugs/dungBeetle.png')}
         />
         <TextInput
           style={styles.inputStyle}
@@ -79,13 +79,13 @@ export default class Login extends Component {
         />   
         <Button
           color="#3740FE"
-          title="Signin"
+          title="Sign in"
           onPress={() => this.userLogin()}
         />   
         <Text 
           style={styles.loginText}
           onPress={() => this.props.navigation.navigate('Registration')}>
-          Don't have account? Click here to signup
+          Don't have account? Click here to register
         </Text>                          
       </View>
     );

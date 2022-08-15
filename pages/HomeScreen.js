@@ -18,7 +18,7 @@ function HomeScreen({ navigation }) { // navigation prop is passed in to every s
       <View style={styles.home}>
         <Text style={styles.text}>Welcome!</Text>
         <Image
-              style={{ width: DEVICE_WIDTH / 2, height: DEVICE_WIDTH / 2 }}
+              style={{ width: DEVICE_WIDTH / 2, height: DEVICE_WIDTH / 2, resizeMode:'contain'}}
               source={require('../assets/bugs/homeBug.png')}
             />
             <View>

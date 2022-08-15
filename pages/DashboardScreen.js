@@ -1,6 +1,11 @@
 import React, { Component } from 'react';
-import { StyleSheet, View, Text, Button, TouchableOpacity } from 'react-native';
+import { StyleSheet, View, Text, TouchableOpacity, Image, Dimensions } from 'react-native';
 import firebase from '../database/firebase';
+
+import { DEVICE_WIDTH } from '../constants/Screen';
+
+const screenWidth = Dimensions.get('window').width;
+
 export default class Dashboard extends Component {
   constructor() {
     super();
@@ -20,21 +25,35 @@ export default class Dashboard extends Component {
       uid: firebase.auth().currentUser.uid
     }    
     return (
+      
+      
       <View style={styles.container}>
+
+        <Image
+              style={{ width: '100%', height: '40%', alignSelf: 'center', resizeMode:'contain'}}
+              source={require('../assets/bugs/beetle.png')}
+        />
+
         <Text style = {styles.textStyle}>
-          Hello, {this.state.displayName}
+          Hello, {this.state.displayName}!
         </Text>
-        <Button
-          color="#3740FE"
-          title="Logout"
-          onPress={() => this.signOut()}
-        />
-        <Button
-          color="#3740FE"
-          title="Start Scanning..."
-          onPress={() => this.props.navigation.navigate('Home')}
-        />
+
+        <TouchableOpacity
+          style={styles.scanningButton}
+          onPress={() => this.props.navigation.navigate('Home')}>
+            <Text style = {styles.buttonText}>Start Scanning</Text>
+          </TouchableOpacity>
+
+        <TouchableOpacity
+          style={styles.logoutButton}
+          onPress={() => this.signOut()}>
+                <Text style = {styles.buttonText}>Log out</Text>
+          </TouchableOpacity>
+        
       </View>
+      
+
+
     );
   }
 }
@@ -45,10 +64,39 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     padding: 35,
-    backgroundColor: '#fff'
+    backgroundColor: '#071e22'
   },
   textStyle: {
-    fontSize: 15,
-    marginBottom: 20
-  }
+    fontSize: 45,
+    marginBottom: 20,
+    color: 'white',
+  },
+  logoutButton: {
+        height: 80,
+        width: 250,
+        alignItems: 'center',
+        backgroundColor: '#679289',
+        padding: 30,
+        marginLeft: 10,
+        marginRight: 10,
+        elevation: 20,
+        borderRadius: 20,
+  },
+  scanningButton: {
+        height: 80,
+        width: 250,
+        alignItems: 'center',
+        backgroundColor: '#f4c095',
+        padding: 30,
+        marginLeft: 10,
+        marginRight: 10,
+        marginBottom: 20,
+        marginTop: 50,
+        elevation: 20,
+        borderRadius: 20,
+  },
+  buttonText: {
+    alignItems: 'center',
+    color:'white'
+  },
 });
