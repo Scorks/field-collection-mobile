@@ -117,14 +117,18 @@ function SummaryScreen(props) {
     //JSON.stringify the state managed object
     let dateAndTime = new Date().toLocaleString();
     console.log(initialSurveyState.images)
+    console.log(initialSurveyState.cultivar)
+    console.log(initialSurveyState.controlMethods)
     const data = {
       'userId': userID,
       'date/time': dateAndTime,
+      'crops': initialSurveyState.crop,
       'cultivar': initialSurveyState.cultivar,
       'control methods': initialSurveyState.controlMethods,
       'hotspot description': initialSurveyState.hotspotDescription,
       'other notes': initialSurveyState.otherNotes,
-      'img': initialSurveyState.images
+      'img': initialSurveyState.images,
+      'latitude and longitude': initialSurveyState.latitude +', ' + initialSurveyState.longitude
     }
     const todoRef = firebase.firestore().collection('scans');
     todoRef.add(data)
