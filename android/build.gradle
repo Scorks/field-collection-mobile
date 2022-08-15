@@ -1,0 +1,7 @@
+buildscript {
+  dependencies {
+    // ... other dependencies
+    // Add the line below 
+    classpath 'com.google.gms:google-services:4.3.8'
+  }
+}

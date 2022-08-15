@@ -21,6 +21,9 @@ import Colors from '../constants/Colors';
 import { DEVICE_WIDTH } from '../constants/Screen';
 import { useCallback } from 'react';
 
+import firebase from 'firebase'
+import 'firebase/firestore'
+
 /*
   then push the changes as a row entry to the database
 */
@@ -123,6 +126,18 @@ function SummaryScreen(props) {
     console.log('control methods:', textCardState.summaryValues.controlMethods)
     console.log('hotspot description:', textCardState.summaryValues.hotspotDescription)
     console.log('other notes:', textCardState.summaryValues.otherNotes)
+    const data = {
+      'userId': userID,
+      'date/time': dateAndTime,
+      'cultivar': textCardState.summaryValues.cultivar,
+      'control methods': textCardState.summaryValues.controlMethods,
+      'hotspot description': textCardState.summaryValues.hotspotDescription,
+      'other notes': textCardState.summaryValues.otherNotes
+    }
+    const todoRef = firebase.firestore().collection('scans');
+    todoRef.add(data)
+
+    /*
     dispatch(
       surveyActions.addInformation({
         user: userID,
@@ -133,6 +148,7 @@ function SummaryScreen(props) {
         otherNotes: textCardState.summaryValues.otherNotes,
       })
     );
+    */
     //use the selector here to get final state object?
     setModalVisible(true);
   };
