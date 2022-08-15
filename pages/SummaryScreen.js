@@ -24,10 +24,6 @@ import { useCallback } from 'react';
 import firebase from 'firebase'
 import 'firebase/firestore'
 
-/*
-  then push the changes as a row entry to the database
-*/
-
 const EDIT_INFORMATION = 'EDIT_INFORMATION';
 const SAVE_INFORMATION = 'SAVE_INFORMATION';
 
@@ -120,19 +116,15 @@ function SummaryScreen(props) {
     //right here will dipatched final database call
     //JSON.stringify the state managed object
     let dateAndTime = new Date().toLocaleString();
-    console.log('userId: ', userID)
-    console.log('date/time: ', dateAndTime)
-    console.log('cultivar:', textCardState.summaryValues.cultivar)
-    console.log('control methods:', textCardState.summaryValues.controlMethods)
-    console.log('hotspot description:', textCardState.summaryValues.hotspotDescription)
-    console.log('other notes:', textCardState.summaryValues.otherNotes)
+    console.log(initialSurveyState.images)
     const data = {
       'userId': userID,
       'date/time': dateAndTime,
-      'cultivar': textCardState.summaryValues.cultivar,
-      'control methods': textCardState.summaryValues.controlMethods,
-      'hotspot description': textCardState.summaryValues.hotspotDescription,
-      'other notes': textCardState.summaryValues.otherNotes
+      'cultivar': initialSurveyState.cultivar,
+      'control methods': initialSurveyState.controlMethods,
+      'hotspot description': initialSurveyState.hotspotDescription,
+      'other notes': initialSurveyState.otherNotes,
+      'img': initialSurveyState.images
     }
     const todoRef = firebase.firestore().collection('scans');
     todoRef.add(data)
@@ -235,63 +227,25 @@ function SummaryScreen(props) {
             <View style={{ flex: 3 }}>
               <Text>{textCardState.summaryValues.cultivar}</Text>
             </View>
-            <View style={styles.rightAlignContainer}>
-              <TouchableOpacity
-                onPress={() => {
-                  handleOpenningEditting('cultivar');
-                }}
-                style={styles.editButton}
-              >
-                <Text style={styles.textStyle}>Edit</Text>
-              </TouchableOpacity>
-            </View>
+
           </View>
           <View style={styles.cardContainer}>
             <Text style={styles.cardHeader}>Control Explaination</Text>
             <View style={{ flex: 3 }}>
               <Text>{textCardState.summaryValues.controlMethods}</Text>
             </View>
-            <View style={styles.rightAlignContainer}>
-              <TouchableOpacity
-                onPress={() => {
-                  handleOpenningEditting('controlMethods');
-                }}
-                style={styles.editButton}
-              >
-                <Text style={styles.textStyle}>Edit</Text>
-              </TouchableOpacity>
-            </View>
+
           </View>
           <View style={styles.cardContainer}>
             <Text style={styles.cardHeader}>Hotspot Description</Text>
             <View style={{ flex: 3 }}>
               <Text>{textCardState.summaryValues.hotspotDescription}</Text>
             </View>
-            <View style={styles.rightAlignContainer}>
-              <TouchableOpacity
-                onPress={() => {
-                  handleOpenningEditting('hotspotDescription');
-                }}
-                style={styles.editButton}
-              >
-                <Text style={styles.textStyle}>Edit</Text>
-              </TouchableOpacity>
-            </View>
           </View>
           <View style={styles.cardContainer}>
             <Text style={styles.cardHeader}>Other Notes</Text>
             <View style={{ flex: 3 }}>
               <Text>{textCardState.summaryValues.otherNotes}</Text>
-            </View>
-            <View style={styles.rightAlignContainer}>
-              <TouchableOpacity
-                onPress={() => {
-                  handleOpenningEditting('otherNotes');
-                }}
-                style={styles.editButton}
-              >
-                <Text style={styles.textStyle}>Edit</Text>
-              </TouchableOpacity>
             </View>
           </View>
         </ScrollView>

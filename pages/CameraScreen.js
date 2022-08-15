@@ -89,14 +89,14 @@ function CameraScreen(props) {
     if (camera && imageRoll.length < 3) {
       const data = await camera.takePictureAsync(null);
       console.log(data.uri);
-      //adding to the end of the array
+      // add to the end of the array
       setImageRoll([...imageRoll, data.uri]);
     }
   };
 
-  //getting an image from the users camera roll
+  // getting an image from the camera roll
   const pickImage = async () => {
-    if (camera && imageRoll.length < 5) {
+    if (camera && imageRoll.length < 3) {
       let result = await ImagePicker.launchImageLibraryAsync({
         mediaTypes: ImagePicker.MediaTypeOptions.Images,
         allowsEditing: true,
