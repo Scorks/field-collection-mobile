@@ -19,6 +19,16 @@ export default class Dashboard extends Component {
     })
     .catch(error => this.setState({ errorMessage: error.message }))
   } 
+
+  DeleteAccount = () => {
+
+    let user = firebase.auth().currentUser;
+    user
+      .delete()
+      .then(() => console.log("User deleted"))
+      .catch((error) => console.log(error));
+  } 
+
   render() {
     this.state = { 
       displayName: firebase.auth().currentUser.displayName,
@@ -47,7 +57,13 @@ export default class Dashboard extends Component {
         <TouchableOpacity
           style={styles.logoutButton}
           onPress={() => this.signOut()}>
-                <Text style = {styles.buttonText}>Log out</Text>
+                <Text style = {styles.buttonText}>Logout</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+          style={styles.optionsButton}
+          onPress={() => this.props.navigation.navigate('Options')}>
+                <Text style = {styles.buttonText}>Options</Text>
           </TouchableOpacity>
         
       </View>
@@ -71,6 +87,17 @@ const styles = StyleSheet.create({
     marginBottom: 20,
     color: 'white',
   },
+  optionsButton: {
+    height: 80,
+    width: 250,
+    alignItems: 'center',
+    backgroundColor: '#ee2e31',
+    padding: 30,
+    marginLeft: 10,
+    marginRight: 10,
+    elevation: 20,
+    borderRadius: 20,
+ },
   logoutButton: {
         height: 80,
         width: 250,
@@ -81,6 +108,7 @@ const styles = StyleSheet.create({
         marginRight: 10,
         elevation: 20,
         borderRadius: 20,
+        marginBottom: 20,
   },
   scanningButton: {
         height: 80,

@@ -85,8 +85,13 @@ export default class Login extends Component {
         <Text 
           style={styles.loginText}
           onPress={() => this.props.navigation.navigate('Registration')}>
-          Don't have account? Click here to register
-        </Text>                          
+          Don't have an account? Click here to register
+        </Text>
+        <Text 
+          style={styles.forgotPasswordText}
+          onPress={() => this.props.navigation.navigate('ForgotPassword')}>
+          Forgot password?
+        </Text>                            
       </View>
     );
   }
@@ -110,6 +115,11 @@ const styles = StyleSheet.create({
   },
   loginText: {
     color: '#3740FE',
+    marginTop: 25,
+    textAlign: 'center'
+  },
+  forgotPasswordText: {
+    color: '#FFA500',
     marginTop: 25,
     textAlign: 'center'
   },

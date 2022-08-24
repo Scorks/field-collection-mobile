@@ -15,6 +15,8 @@ import BarcodeScannerScreen from './pages/BarcodeScannerScreen';
 import InputScreen from './pages/InputScreen';
 import CameraScreen from './pages/CameraScreen';
 import DashboardScreen from './pages/DashboardScreen';
+import OptionsScreen from './pages/OptionsScreen';
+import ForgotPasswordScreen from './pages/ForgotPasswordScreen';
 
 // redux imports
 import surveyReducer from './store/reducers/survey';
@@ -40,7 +42,9 @@ export default function App() {
       <Stack.Navigator initialRouteName="Registration">
         <Stack.Screen name="Registration" component={RegistrationScreen} />
         <Stack.Screen name="Login" component={LoginScreen} />
+        <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
         <Stack.Screen name="Dashboard" component={DashboardScreen} />
+        <Stack.Screen name="Options" component={OptionsScreen} />
         <Stack.Screen name="Home" component={HomeScreen} />
         <Stack.Screen name="BarcodeScanner" component={BarcodeScannerScreen} />
         <Stack.Screen name="Input" component={InputScreen} />
