@@ -65,16 +65,16 @@ export default class Dashboard extends Component {
             <Text style = {styles.buttonText}>Start Scanning</Text>
           </TouchableOpacity>
 
-        <TouchableOpacity
-          style={styles.logoutButton}
-          onPress={() => this.signOut()}>
-                <Text style = {styles.buttonText}>Logout</Text>
-          </TouchableOpacity>
-
           <TouchableOpacity
           style={styles.optionsButton}
           onPress={() => this.props.navigation.navigate('Options')}>
                 <Text style = {styles.buttonText}>Options</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+          style={styles.logoutButton}
+          onPress={() => this.signOut()}>
+                <Text style = {styles.buttonText}>Logout</Text>
           </TouchableOpacity>
         
       </View>
@@ -102,24 +102,25 @@ const styles = StyleSheet.create({
     height: 80,
     width: 250,
     alignItems: 'center',
-    backgroundColor: '#ee2e31',
+    backgroundColor: '#679289',
     padding: 30,
     marginLeft: 10,
     marginRight: 10,
     elevation: 20,
     borderRadius: 20,
+    marginBottom: 20,
  },
   logoutButton: {
         height: 80,
         width: 250,
         alignItems: 'center',
-        backgroundColor: '#679289',
+        backgroundColor: '#ee2e31',
         padding: 30,
         marginLeft: 10,
         marginRight: 10,
         elevation: 20,
         borderRadius: 20,
-        marginBottom: 20,
+        
   },
   scanningButton: {
         height: 80,

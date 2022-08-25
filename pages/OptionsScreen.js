@@ -21,6 +21,15 @@ export default class Options extends Component {
     .catch(error => this.setState({ errorMessage: error.message }))
   } 
 
+  sendLink = () => {
+      console.log(this.state.email)
+      firebase.auth().sendPasswordResetEmail(firebase.auth().currentUser.email).catch((error) => {
+        console.log(this.state.validEmail);
+        Alert.alert('Error!', error.message)
+      });
+        Alert.alert('Successfully sent!', 'Please check your email for the required link. If not found, check your spam folder.')
+  }
+
   DeleteAccount = () => {
     return Alert.alert(
         "Are you sure?",
@@ -69,7 +78,7 @@ export default class Options extends Component {
 
         <TouchableOpacity
           style={styles.scanningButton}
-          onPress={() => this.props.navigation.navigate('Home')}>
+          onPress={() => this.sendLink()}>
             <Text style = {styles.buttonText}>Change Password</Text>
           </TouchableOpacity>
 

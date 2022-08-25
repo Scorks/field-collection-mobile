@@ -22,6 +22,9 @@ import Dots from '../components/Dots';
 import Popup from '../components/Popup';
 import NextButton from '../components/NextButton';
 import Colors from '../constants/Colors';
+
+import firebase from '../database/firebase';
+
 import { DEVICE_WIDTH, DEVICE_HEIGHT } from '../constants/Screen';
 
 function CameraScreen(props) {
@@ -133,7 +136,6 @@ function CameraScreen(props) {
   };
 
   return (
-    // No safeAreaView because they camera should take up everything available
     <View style={styles.screen}>
       {/* Camera */}
       <View style={styles.cameraContainer}>

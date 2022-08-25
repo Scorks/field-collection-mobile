@@ -116,9 +116,9 @@ function SummaryScreen(props) {
     //right here will dipatched final database call
     //JSON.stringify the state managed object
     let dateAndTime = new Date().toLocaleString();
-    console.log(initialSurveyState.images)
-    console.log(initialSurveyState.cultivar)
-    console.log(initialSurveyState.controlMethods)
+    //console.log(initialSurveyState.images)
+    //console.log(initialSurveyState.cultivar)
+    //console.log(initialSurveyState.controlMethods)
     const data = {
       'userId': global.uid,
       'date/time': dateAndTime,
