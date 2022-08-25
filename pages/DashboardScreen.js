@@ -33,7 +33,18 @@ export default class Dashboard extends Component {
     this.state = { 
       displayName: firebase.auth().currentUser.displayName,
       uid: firebase.auth().currentUser.uid
-    }    
+    }
+
+    global.uid = ''
+    global.barcode = ''
+    global.crop = ''
+    global.cultivar = ''
+    global.controlMethods = ''
+    global.hotspotDescription = ''
+    global.otherNotes = ''
+    
+    global.uid = this.state.uid
+
     return (
       
       

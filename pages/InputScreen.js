@@ -152,14 +152,14 @@ function InputScreen(props) {
     [dispatchFormState]
   );
 
-  //determining if the entire screen is completed
+  // determining if the entire screen is completed
   useEffect(() => {
     multipleChoiceState.formIsValid && inputFormState.formIsValid
       ? setCompleted(true)
       : setCompleted(false);
   }, [multipleChoiceState.formIsValid, inputFormState.formIsValid]);
 
-  //naviagtion to next page
+  // navigation to next page
   const handleNavigation = () => {
     if (isCompleted) {
       dispatch(
@@ -171,6 +171,13 @@ function InputScreen(props) {
           otherNotes: inputFormState.inputValues.otherNotes,
         })
       );
+
+      global.crop = inputFormState.selectedChoice
+      global.cultivar = inputFormState.inputValues.cultivar
+      global.controlMethods = inputFormState.inputValues.controlMethods
+      global.hotspotDescription = inputFormState.inputValues.hotspotDescription
+      global.otherNotes = inputFormState.inputValues.otherNotes
+
       return props.navigation.navigate('Camera');
     }
   };

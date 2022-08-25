@@ -27,6 +27,7 @@ function BarcodeScannerScreen({ navigation }) { // navigation prop is passed in 
       setScanned(true);
       setScannedData(data);
       console.log('barcode: ', data)
+      global.barcode = data;
       //alert('Success! Barcode with type ${type} and data ${data} has been scanned!');
     };
   

@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
 import { StyleSheet, View, Text, TouchableOpacity, Image, Dimensions, Alert } from 'react-native';
+import Dialog from "react-native-dialog";
 import firebase from '../database/firebase';
 
 import { DEVICE_WIDTH } from '../constants/Screen';
@@ -59,23 +60,17 @@ export default class Options extends Component {
 
         <Image
               style={{ width: '100%', height: '40%', alignSelf: 'center', resizeMode:'contain'}}
-              source={require('../assets/bugs/beetle.png')}
+              source={require('../assets/bugs/blueHerculesBeetle.png')}
         />
 
         <Text style = {styles.textStyle}>
-          Hello, {this.state.displayName}!
+          Options
         </Text>
 
         <TouchableOpacity
           style={styles.scanningButton}
           onPress={() => this.props.navigation.navigate('Home')}>
-            <Text style = {styles.buttonText}>Start Scanning</Text>
-          </TouchableOpacity>
-
-        <TouchableOpacity
-          style={styles.logoutButton}
-          onPress={() => this.signOut()}>
-                <Text style = {styles.buttonText}>Logout</Text>
+            <Text style = {styles.buttonText}>Change Password</Text>
           </TouchableOpacity>
 
           <TouchableOpacity

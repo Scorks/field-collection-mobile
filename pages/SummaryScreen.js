@@ -120,13 +120,14 @@ function SummaryScreen(props) {
     console.log(initialSurveyState.cultivar)
     console.log(initialSurveyState.controlMethods)
     const data = {
-      'userId': userID,
+      'userId': global.uid,
       'date/time': dateAndTime,
+      'barcode': global.barcode,
       'crops': initialSurveyState.crop,
-      'cultivar': initialSurveyState.cultivar,
-      'control methods': initialSurveyState.controlMethods,
-      'hotspot description': initialSurveyState.hotspotDescription,
-      'other notes': initialSurveyState.otherNotes,
+      'cultivar': global.cultivar,
+      'control methods': global.controlMethods,
+      'hotspot description': global.hotspotDescription,
+      'other notes': global.otherNotes,
       'img': initialSurveyState.images,
       'latitude and longitude': initialSurveyState.latitude +', ' + initialSurveyState.longitude
     }
