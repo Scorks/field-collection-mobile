@@ -13,6 +13,9 @@ import {
   SafeAreaView,
 } from 'react-native';
 
+import firebase from 'firebase'
+import 'firebase/firestore'
+
 import Colors from '../constants/Colors';
 import { DEVICE_WIDTH } from '../constants/Screen';
 
@@ -38,7 +41,17 @@ function ReportIssueScreen(props) {
   const handleSubmission = () => {
     //connect to database and make row input
     if (confirmed) {
-      console.log('submitted!');
+
+      const data = {
+        'issue': text
+      }
+      if (text != '') {
+        const todoRef = firebase.firestore().collection('issues');
+        todoRef.add(data)
+      }
+      else {
+        
+      }
       //reset text input
       setText('');
       //show confirmation modal
@@ -68,16 +81,16 @@ function ReportIssueScreen(props) {
           {/* Header Text */}
           <View style={styles.textContainer}>
             <Text style={styles.boldText}>
-              We’re sorry you’re experiencing an issue!
+              We're sorry you're experiencing an issue!
             </Text>
             <Text style={styles.bodyText}>
-              We'll try to fix it as soon as possible...
+              We will try to fix it as soon as possible...
             </Text>
           </View>
           {/* Input Form */}
           <View style={styles.inputTextBox}>
             <TextInput
-              placeholder={'Enter your issue here...'}
+              placeholder={'Click here to enter your issue...'}
               placeholderTextColor={'white'}
               blurOnSubmit
               multiline

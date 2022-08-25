@@ -14,17 +14,10 @@ export default class Options extends Component {
       uid: ''
     }
   }
-  signOut = () => {
-    firebase.auth().signOut().then(() => {
-      this.props.navigation.navigate('Login')
-    })
-    .catch(error => this.setState({ errorMessage: error.message }))
-  } 
 
   sendLink = () => {
       console.log(this.state.email)
       firebase.auth().sendPasswordResetEmail(firebase.auth().currentUser.email).catch((error) => {
-        console.log(this.state.validEmail);
         Alert.alert('Error!', error.message)
       });
         Alert.alert('Successfully sent!', 'Please check your email for the required link. If not found, check your spam folder.')
@@ -77,7 +70,7 @@ export default class Options extends Component {
         </Text>
 
         <TouchableOpacity
-          style={styles.scanningButton}
+          style={styles.changePasswordButton}
           onPress={() => this.sendLink()}>
             <Text style = {styles.buttonText}>Change Password</Text>
           </TouchableOpacity>
@@ -120,7 +113,7 @@ const styles = StyleSheet.create({
         elevation: 20,
         borderRadius: 20,
   },
-  scanningButton: {
+  changePasswordButton: {
         height: 80,
         width: 250,
         alignItems: 'center',
