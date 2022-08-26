@@ -11,6 +11,7 @@ import {
   TouchableOpacity,
   Keyboard,
   SafeAreaView,
+  Alert
 } from 'react-native';
 
 import firebase from 'firebase'
@@ -48,9 +49,10 @@ function ReportIssueScreen(props) {
       if (text != '') {
         const todoRef = firebase.firestore().collection('issues');
         todoRef.add(data)
+        Alert.alert("Thank you!", "Your submission has been successfully recorded.")
       }
       else {
-        
+        Alert.alert("Unsuccessful!", "Please make sure you've entered an issue above.")
       }
       //reset text input
       setText('');
