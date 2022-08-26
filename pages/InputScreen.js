@@ -140,6 +140,7 @@ function InputScreen(props) {
     [dispatchFormState]
   );
 
+  // Not actually using this...
   const handleOptionalForm = useCallback(
     (inputIndentifier, inputValue) => {
       dispatchFormState({
@@ -205,32 +206,7 @@ function InputScreen(props) {
             <View style={styles.horizontalAlignment}>
               <Text style={styles.sectionTitles}>Crops</Text>
               {/* Use Previous Button */}
-              <TouchableOpacity
-                onPress={handleRetainedInformation}
-                style={
-                  hasRetainedInformation
-                    ? {
-                        ...styles.usePreviousContainer,
-                        ...styles.enabledPrevious,
-                      }
-                    : {
-                        ...styles.usePreviousContainer,
-                        ...styles.disabledPrevious,
-                      }
-                }
-                disabled={!hasRetainedInformation}
-                //could add disabled prop and style changes here
-              >
-                <Text
-                  style={
-                    hasRetainedInformation
-                      ? { color: Colors.white }
-                      : { color: Colors.primaryGreen }
-                  }
-                >
-                  Use Previous
-                </Text>
-              </TouchableOpacity>
+              
             </View>
             <MultipleChoiceButton
               id={'soybeans'}
@@ -288,9 +264,9 @@ function InputScreen(props) {
               id={'otherNotes'}
               title={'Other Notes'}
               style={styles.sectionTitles}
-              placeHolderText={'Other notes you wish to include (optional)...'}
+              placeHolderText={'Other notes you wish to include (N/A if not applicable)...'}
               modalText={'This may include...'}
-              handleInputForm={handleOptionalForm}
+              handleInputForm={handleInputForm}
               initialValue={usePrevious ? presetState.otherNotes : null}
             />
           </View>

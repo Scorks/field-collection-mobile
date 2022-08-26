@@ -134,6 +134,11 @@ function SummaryScreen(props) {
     const todoRef = firebase.firestore().collection('scans');
     todoRef.add(data)
 
+    console.log(global.controlMethods)
+    console.log(global.cultivar)
+    console.log(global.hotspotDescription)
+    console.log(global.otherNotes)
+  
     /*
     dispatch(
       surveyActions.addInformation({
@@ -146,7 +151,6 @@ function SummaryScreen(props) {
       })
     );
     */
-    //use the selector here to get final state object?
     setModalVisible(true);
   };
 
@@ -230,27 +234,27 @@ function SummaryScreen(props) {
           <View style={styles.cardContainer}>
             <Text style={styles.cardHeader}>Cultivar/Variety</Text>
             <View style={{ flex: 3 }}>
-              <Text>{textCardState.summaryValues.cultivar}</Text>
+              <Text>{global.cultivar}</Text>
             </View>
 
           </View>
           <View style={styles.cardContainer}>
             <Text style={styles.cardHeader}>Control Explaination</Text>
             <View style={{ flex: 3 }}>
-              <Text>{textCardState.summaryValues.controlMethods}</Text>
+              <Text>{global.controlMethods}</Text>
             </View>
 
           </View>
           <View style={styles.cardContainer}>
             <Text style={styles.cardHeader}>Hotspot Description</Text>
             <View style={{ flex: 3 }}>
-              <Text>{textCardState.summaryValues.hotspotDescription}</Text>
+              <Text>{global.hotspotDescription}</Text>
             </View>
           </View>
           <View style={styles.cardContainer}>
             <Text style={styles.cardHeader}>Other Notes</Text>
             <View style={{ flex: 3 }}>
-              <Text>{textCardState.summaryValues.otherNotes}</Text>
+              <Text>{global.otherNotes}</Text>
             </View>
           </View>
         </ScrollView>
@@ -284,7 +288,7 @@ function SummaryScreen(props) {
               }}
             >
               <Text style={{ color: Colors.white }}>
-                Your subimission was succesfully recorded!
+                Thank you! Your submission was succesfully recorded!
               </Text>
             </View>
             <View style={styles.homeScanContainer}>
