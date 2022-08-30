@@ -128,7 +128,7 @@ function SummaryScreen(props) {
       'control methods': global.controlMethods,
       'hotspot description': global.hotspotDescription,
       'other notes': global.otherNotes,
-      'img': initialSurveyState.images,
+      'imageURLs': global.imageURLs,
       'latitude and longitude': initialSurveyState.latitude +', ' + initialSurveyState.longitude
     }
     const todoRef = firebase.firestore().collection('scans');

@@ -42,6 +42,7 @@ export default class Dashboard extends Component {
     global.controlMethods = ''
     global.hotspotDescription = ''
     global.otherNotes = ''
+    global.imageURLs = ''
     
     global.uid = this.state.uid
 

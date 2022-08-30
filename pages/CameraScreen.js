@@ -5,11 +5,12 @@ import {
   StyleSheet,
   TouchableOpacity,
   Image,
-  Pressable,
   Modal,
   SafeAreaView,
   ScrollView,
+  Alert
 } from 'react-native';
+
 
 //useSelector for persistence, might need to add to the back button too
 import { useSelector, useDispatch } from 'react-redux';
@@ -23,9 +24,14 @@ import Popup from '../components/Popup';
 import NextButton from '../components/NextButton';
 import Colors from '../constants/Colors';
 
-import firebase from '../database/firebase';
+import firebase from 'firebase'
+import 'firebase/firestore'
+
+import randomstring from 'randomstring';
+import uuid from 'uuid';
 
 import { DEVICE_WIDTH, DEVICE_HEIGHT } from '../constants/Screen';
+// import { Firebase } from 'react-native-firebase';
 
 function CameraScreen(props) {
   //setting image roll to check for images, setImageRoll[0] = null
@@ -33,16 +39,19 @@ function CameraScreen(props) {
   //to set up connection to the camera
   const [camera, setCamera] = useState(null);
 
-  //for the transition
+  // for uploading to firebase
+  const [uploading, setUploading] = useState(false)
+
+  // for the transition
   const [isCompleted, setIsCompleted] = useState(false);
 
-  //for the permisson to acess camera/gallery
+  // for the permisson to acess camera/gallery
   const [hasCameraPermission, setHasCameraPermission] = useState(null);
   const [hasGalleryPermission, setHasGalleryPermission] = useState(null);
 
   const [modalVisible, setModalVisible] = useState(false);
 
-  //information header button
+  // information header button
   const [informationModalVisible, setInformationModalVisible] = useState(false);
 
   const dispatch = useDispatch();
@@ -51,7 +60,7 @@ function CameraScreen(props) {
     imageRoll[0] != null ? setIsCompleted(true) : setIsCompleted(false);
   }, [imageRoll]);
 
-  //getting permission to use Camera
+  // getting permission to use Camera
   useEffect(() => {
     (async () => {
       const cameraStatus = await Camera.requestCameraPermissionsAsync();
@@ -63,7 +72,7 @@ function CameraScreen(props) {
     })();
   }, []);
 
-  //allowing header component to interact with screen components
+  // allowing header component to interact with screen components
   useEffect(() => {
     props.navigation.setOptions({
       headerRight: () => (
@@ -94,6 +103,7 @@ function CameraScreen(props) {
       console.log(data.uri);
       // add to the end of the array
       setImageRoll([...imageRoll, data.uri]);
+      uploadImage(data.uri);
     }
   };
 
@@ -107,10 +117,9 @@ function CameraScreen(props) {
         quality: 1,
       });
 
-      console.log(result);
-
       if (!result.cancelled) {
         setImageRoll([...imageRoll, result.uri]);
+        uploadImage(result.uri);
       }
     }
   };
@@ -121,6 +130,59 @@ function CameraScreen(props) {
       const filteredArray = prev.filter((val, index) => val != imageUri);
       return filteredArray;
     });
+  };
+
+  // make a random unique id to pair with uid for the image path in the DB
+  const makeid = (length) => {
+    var result = '';
+    var characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+    var charactersLength = characters.length;
+    for ( var i = 0; i < length; i++ ) {
+      result += characters.charAt(Math.floor(Math.random() * charactersLength));
+   }
+   return result;
+}
+
+  const uploadImage = async (dat) => {
+    const blob = await new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.onload = function() {
+        resolve(xhr.response);
+      };
+      xhr.onerror = function() {
+        reject(new TypeError('Network request failed'));
+      };
+      xhr.responseType = 'blob';
+      xhr.open('GET', dat, true);
+      xhr.send(null);
+    })
+
+    console.log('ID: ', makeid(20));
+    let path = 'Pictures/' + global.uid + '/' + makeid(20);
+    const ref = firebase.storage().ref().child(path)
+    const snapshot = ref.put(blob)
+    snapshot.on(firebase.storage.TaskEvent.STATE_CHANGED,
+      ()=>{
+        setUploading(true)
+      },
+      (error) => {
+        setUploading(false)
+        console.log(error)
+        blob.close()
+        return 
+      },
+      () => {
+        snapshot.snapshot.ref.getDownloadURL().then((url) => {
+          setUploading(false)
+        
+          global.imageURLs = global.imageURLs.concat("\n\n", url);
+
+          console.log("Download URL: ", url)
+          blob.close()
+          return url
+        })
+      }
+      )
   };
 
   const handleNavigation = () => {

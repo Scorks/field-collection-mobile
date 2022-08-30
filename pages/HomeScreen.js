@@ -14,6 +14,19 @@ function HomeScreen({ navigation }) { // navigation prop is passed in to every s
   }
   */
 
+  const startScan = () => {
+    // resetting global values for new DB entry
+    global.barcode = ''
+    global.crop = ''
+    global.cultivar = ''
+    global.controlMethods = ''
+    global.hotspotDescription = ''
+    global.otherNotes = ''
+    global.imageURLs = ''
+
+    navigation.navigate('BarcodeScanner')
+  }
+
     return (
       <View style={styles.home}>
         <Text style={styles.text}>Welcome!</Text>
@@ -24,7 +37,7 @@ function HomeScreen({ navigation }) { // navigation prop is passed in to every s
             <View>
             <TouchableOpacity
                 style={styles.scanningButton}
-                onPress={() => navigation.navigate('BarcodeScanner')}>
+                onPress={startScan}>
                 <Text style={{color: 'white', fontWeight: 'bold'}}> Scan Sample </Text>
                 </TouchableOpacity>
             </View>
