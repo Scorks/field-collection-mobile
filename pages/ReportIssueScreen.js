@@ -44,8 +44,13 @@ function ReportIssueScreen(props) {
     if (confirmed) {
 
       const data = {
+        'userId': global.uid,
+        'userEmail': firebase.auth().currentUser.email,
+        'user name': firebase.auth().currentUser.displayName,
+        'date/time': new Date().toLocaleString(),
         'issue': text
       }
+
       if (text != '') {
         const todoRef = firebase.firestore().collection('issues');
         todoRef.add(data)

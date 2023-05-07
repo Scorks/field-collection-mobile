@@ -121,6 +121,8 @@ function SummaryScreen(props) {
     //console.log(initialSurveyState.controlMethods)
     const data = {
       'userId': global.uid,
+      'userEmail': firebase.auth().currentUser.email,
+      'user name': firebase.auth().currentUser.displayName,
       'date/time': dateAndTime,
       'barcode': global.barcode,
       'crops': initialSurveyState.crop,

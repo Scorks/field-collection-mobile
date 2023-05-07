@@ -140,19 +140,6 @@ function InputScreen(props) {
     [dispatchFormState]
   );
 
-  // Not actually using this...
-  const handleOptionalForm = useCallback(
-    (inputIndentifier, inputValue) => {
-      dispatchFormState({
-        type: FORM_INPUT_UPDATE,
-        input: inputIndentifier,
-        value: inputValue,
-        isValid: true,
-      });
-    },
-    [dispatchFormState]
-  );
-
   // determining if the entire screen is completed
   useEffect(() => {
     multipleChoiceState.formIsValid && inputFormState.formIsValid

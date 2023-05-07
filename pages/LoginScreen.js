@@ -38,7 +38,7 @@ export default class Login extends Component {
         console.log('User logged in successfully!')
         this.setState({
           isLoading: false,
-          email: '', 
+          email: '',
           password: ''
         })
         this.props.navigation.navigate('Dashboard')
