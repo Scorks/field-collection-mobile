@@ -15,6 +15,7 @@ import Input from './Input';
 import AudioInput from './Audio';
 import Colors from '../../constants/Colors';
 
+
 /*
   title - title of the section
   placeHolderText - place holder text for text input option
@@ -60,7 +61,7 @@ function TextSpeechForm (props) {
 
   //switching the toggle
   const toggleSwitch = () => setAudioMode((previousState) => !previousState);
-
+  
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
       <View style={styles.formContainer}>
