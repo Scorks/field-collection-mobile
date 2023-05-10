@@ -1,4 +1,6 @@
 // components/login.js
+
+
 import React, { Component } from 'react';
 import { StyleSheet, Text, View, TextInput, Button, Alert, ActivityIndicator, Image, Dimensions } from 'react-native';
 import firebase from '../database/firebase';

@@ -5,6 +5,8 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createStore, combineReducers, applyMiddleware } from 'redux';
 import { Provider } from 'react-redux';
 
+import { AppRegistry } from 'react-native';
+
 // import all pages
 import RegistrationScreen from './pages/RegistrationScreen';
 import LoginScreen from './pages/LoginScreen';
@@ -20,14 +22,12 @@ import ForgotPasswordScreen from './pages/ForgotPasswordScreen';
 
 // redux imports
 import surveyReducer from './store/reducers/survey';
-import authReducer from './store/reducers/auth';
 import multipleChoiceReducer from './store/reducers/multipleChoice';
 import GeoLocationScreen from './pages/GeoLocationScreen';
 import SummaryScreen from './pages/SummaryScreen';
 
 const rootReducer = combineReducers({
   survey: surveyReducer,
-  auth: authReducer,
   mc: multipleChoiceReducer,
 });
 

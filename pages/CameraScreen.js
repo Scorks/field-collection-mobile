@@ -24,7 +24,7 @@ import Popup from '../components/Popup';
 import NextButton from '../components/NextButton';
 import Colors from '../constants/Colors';
 
-import firebase from 'firebase'
+import firebase from 'firebase/compat/app';
 import 'firebase/firestore'
 
 import randomstring from 'randomstring';

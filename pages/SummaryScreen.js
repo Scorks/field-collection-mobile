@@ -21,7 +21,7 @@ import Colors from '../constants/Colors';
 import { DEVICE_WIDTH } from '../constants/Screen';
 import { useCallback } from 'react';
 
-import firebase from 'firebase'
+import firebase from 'firebase/compat/app';
 import 'firebase/firestore'
 
 const EDIT_INFORMATION = 'EDIT_INFORMATION';

@@ -14,7 +14,7 @@ import {
   Alert
 } from 'react-native';
 
-import firebase from 'firebase'
+import firebase from 'firebase/compat/app';
 import 'firebase/firestore'
 
 import Colors from '../constants/Colors';
