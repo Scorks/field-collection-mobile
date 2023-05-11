@@ -86,7 +86,7 @@ function SummaryScreen(props) {
   });
 
   //userId
-  const userID = useSelector((state) => state.auth.userId);
+  //const userID = useSelector((state) => state.auth.userId);
 
   //controls the modal to edit information
   const handleOpenningEditting = (indentifer) => {

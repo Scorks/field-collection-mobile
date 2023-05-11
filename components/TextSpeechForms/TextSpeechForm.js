@@ -37,8 +37,8 @@ function TextSpeechForm (props) {
 
   const textInputHandler = () => {
     //need more form validation on blank spaces
-    if (text.trim()) {
-      setValue(text);
+    if (text) {
+      setValue(text.trim());
       setConfirmed(true);
     } else {
       setConfirmed(false);

@@ -3,6 +3,8 @@ import firebase from 'firebase/compat/app';
 import 'firebase/compat/auth';
 import 'firebase/compat/firestore';
 
+import 'firebase/compat/storage';
+
 const firebaseConfig = {
     apiKey: "AIzaSyDLEWHNCfiu2t9Y6QAIkrawWpQcXBBatYQ",
     authDomain: "field-collection-tool.firebaseapp.com",
@@ -14,4 +16,7 @@ const firebaseConfig = {
 };
 
 firebase.initializeApp(firebaseConfig);
+
+const storageRef = firebase.storage().ref();
+
 export default firebase;

@@ -24,8 +24,12 @@ import Popup from '../components/Popup';
 import NextButton from '../components/NextButton';
 import Colors from '../constants/Colors';
 
+
 import firebase from 'firebase/compat/app';
-import 'firebase/firestore'
+import 'firebase/compat/auth';
+import 'firebase/compat/firestore';
+
+import { getStorage, ref, child } from "firebase/storage";
 
 import randomstring from 'randomstring';
 import uuid from 'uuid';

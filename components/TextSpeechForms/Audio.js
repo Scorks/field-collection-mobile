@@ -73,6 +73,8 @@ function AudioInput(props) {
       setAudioLength(status.durationMillis / 1000); //here is the length in seconds
       setRecordedURI(result); // Here is the URI
       setIsRecording(false);
+
+      console.log('Recording stopped and stored at', result);
     } catch (error) {
       console.log(error);
     }
@@ -101,7 +103,7 @@ function AudioInput(props) {
       );
 
       const response = await Player.current.getStatusAsync();
-      console.log('play sound' + response.durationMillis);
+      console.log('play sound, length (ms): ' + response.durationMillis);
       if (response.isLoaded) {
         if (response.isPlaying === false) {
           Player.current.playAsync();
@@ -116,7 +118,7 @@ function AudioInput(props) {
   const stopSound = async () => {
     try {
       const checkLoading = await Player.current.getStatusAsync();
-      console.log('stop sound' + checkLoading.durationMillis);
+      console.log('stop sound, length (ms): ' + checkLoading.durationMillis);
       if (checkLoading.isLoaded === true) {
         await Player.current.stopAsync();
         setIsPlaying(false);
