@@ -43,14 +43,14 @@ export default function App() {
         <Stack.Screen name="Registration" component={RegistrationScreen} />
         <Stack.Screen name="Login" component={LoginScreen} />
         <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
-        <Stack.Screen name="Dashboard" component={DashboardScreen} />
+        <Stack.Screen name="Dashboard" component={DashboardScreen} options={{gesutreEnabled: false, headerShown: true,  headerLeft: () => <></>, }}/>
         <Stack.Screen name="Options" component={OptionsScreen} />
         <Stack.Screen name="Home" component={HomeScreen} />
-        <Stack.Screen name="BarcodeScanner" component={BarcodeScannerScreen} />
-        <Stack.Screen name="Input" component={InputScreen} />
-        <Stack.Screen name="Camera" component={CameraScreen} />
-        <Stack.Screen name="GeoMap" component={GeoLocationScreen} />
-        <Stack.Screen name="Summary" component={SummaryScreen} />
+        <Stack.Screen name="BarcodeScanner" component={BarcodeScannerScreen} options={{gesutreEnabled: false, headerShown: true,  headerLeft: () => <></>, }}/>
+        <Stack.Screen name="Input" component={InputScreen} options={{gesutreEnabled: false, headerShown: true,  headerLeft: () => <></>, }}/>
+        <Stack.Screen name="Camera" component={CameraScreen} options={{gesutreEnabled: false, headerShown: true,  headerLeft: () => <></>, }}/>
+        <Stack.Screen name="GeoMap" component={GeoLocationScreen} options={{gesutreEnabled: false, headerShown: true,  headerLeft: () => <></>, }}/>
+        <Stack.Screen name="Summary" component={SummaryScreen} options={{gesutreEnabled: false, headerShown: true,  headerLeft: () => <></>, }}/>
         <Stack.Screen name="ShippingInstructions" component={ShippingInstructions} />
         <Stack.Screen name="ReportIssue" component={ReportIssueScreen} />
       </Stack.Navigator>
