@@ -38,6 +38,7 @@ import { DEVICE_WIDTH, DEVICE_HEIGHT } from '../constants/Screen';
 // import { Firebase } from 'react-native-firebase';
 
 function CameraScreen(props) {
+
   //setting image roll to check for images, setImageRoll[0] = null
   const [imageRoll, setImageRoll] = useState([]);
   //to set up connection to the camera
@@ -161,7 +162,6 @@ function CameraScreen(props) {
       xhr.send(null);
     })
 
-    console.log('ID: ', makeid(20));
     let path = 'Pictures/' + global.uid + '/' + makeid(20);
     const ref = firebase.storage().ref().child(path)
     const snapshot = ref.put(blob)

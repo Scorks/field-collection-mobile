@@ -82,6 +82,7 @@ function SummaryScreen(props) {
       controlMethods: initialSurveyState.controlMethods,
       hotspotDescription: initialSurveyState.hotspotDescription,
       otherNotes: initialSurveyState.otherNotes,
+      barcode: initialSurveyState.barcode,
     },
   });
 
@@ -113,28 +114,28 @@ function SummaryScreen(props) {
 
   //navigation and submission functions
   const handleSubmission = () => {
-    //right here will dipatched final database call
-    //JSON.stringify the state managed object
+    // here we will dispatch final database call
+    // JSON.stringify the state managed object
     let dateAndTime = new Date().toLocaleString();
-    //console.log(initialSurveyState.images)
-    //console.log(initialSurveyState.cultivar)
-    //console.log(initialSurveyState.controlMethods)
     const data = {
       'userId': global.uid,
       'userEmail': firebase.auth().currentUser.email,
       'user name': firebase.auth().currentUser.displayName,
       'date/time': dateAndTime,
-      'barcode': global.barcode,
+      'barcode': textCardState.summaryValues.barcode,
       'crops': initialSurveyState.crop,
-      'cultivar': global.cultivar,
-      'control methods': global.controlMethods,
-      'hotspot description': global.hotspotDescription,
-      'other notes': global.otherNotes,
+      'cultivar': textCardState.summaryValues.cultivar,
+      'controlMethods': textCardState.summaryValues.controlMethods,
+      'hotspotDescription': textCardState.summaryValues.hotspotDescription,
+      'otherNotes': textCardState.summaryValues.otherNotes,
       'imageURLs': global.imageURLs,
       'latitude and longitude': initialSurveyState.latitude +', ' + initialSurveyState.longitude
     }
     const todoRef = firebase.firestore().collection('scans');
     todoRef.add(data)
+
+    console.log('BELOW IS REDUX BARCODE!')
+    console.log(textCardState.summaryValues.barcode)
 
     console.log(global.controlMethods)
     console.log(global.cultivar)

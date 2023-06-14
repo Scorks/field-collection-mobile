@@ -7,8 +7,8 @@ const initialState = {
   },
   barcode: '',
   crop: '',
-  cultivar: 'test',
-  controlMethods: 'test',
+  cultivar: '',
+  controlMethods: '',
   hotspotDescription: '',
   otherNotes: '',
   images: [],
@@ -26,13 +26,14 @@ function surveyReducer (state = initialState, action) {
         ...state,
         ...contents,
       };
+      
     //will reset everything except the inputformscreen information for usePrevious implementation
     case RESET_CONTENTS:
       const retainedInfo = {
         crop: state.crop,
         cultivar: state.cultivar,
         controlMethods: state.controlMethods,
-        hotspotDecription: state.hotspotDecription,
+        hotspotDescription: state.hotspotDescription,
         otherNotes: state.otherNotes,
       };
 

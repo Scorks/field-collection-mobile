@@ -20,6 +20,7 @@ export default class Signup extends Component {
       isLoading: false
     }
   }
+  
   updateInputVal = (val, prop) => {
     const state = this.state;
     state[prop] = val;
