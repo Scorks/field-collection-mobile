@@ -24,12 +24,16 @@ import NextButton from '../components/NextButton';
 import Colors from '../constants/Colors';
 import MultipleChoiceButton from '../components/MultipleChoiceButton';
 
+import firebase from 'firebase/compat/app';
+import 'firebase/compat/auth';
+import 'firebase/compat/firestore';
+
 const DEVICE_WIDTH = Dimensions.get('window').width;
 
 const FORM_INPUT_UPDATE = 'FORM_INPUT_UPDATE';
 const USE_PREVIOUS_UPDATE = 'USE_PREVIOUS_UPDATE';
 
-const inputFormReducer = (state, action) => { // redux
+const inputFormReducer = (state, action) => { // redux (standalone state management library)
   switch (action.type) {
     case FORM_INPUT_UPDATE:
       //uses action.input param as key for object
@@ -56,7 +60,7 @@ const inputFormReducer = (state, action) => { // redux
       };
 
     case USE_PREVIOUS_UPDATE:
-      //used to set all text/audio inputs valities to true
+      //used to set all text/audio inputs validities to true
       const trueValidities = {
         ...state.inputValidities,
       };
@@ -88,6 +92,9 @@ function InputScreen(props) {
 
   // to dipatch actions to the store (redux)
   const dispatch = useDispatch();
+
+  // for uploading to firebase
+  const [uploading, setUploading] = useState(false)
 
   //  presetting the information for usePrevious button
   const presetState = useSelector((state) => state.survey);
@@ -147,6 +154,73 @@ function InputScreen(props) {
       : setCompleted(false);
   }, [multipleChoiceState.formIsValid, inputFormState.formIsValid]);
 
+  const makeid = (length) => {
+    var result = '';
+    var characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+    var charactersLength = characters.length;
+    for ( var i = 0; i < length; i++ ) {
+      result += characters.charAt(Math.floor(Math.random() * charactersLength));
+   }
+   return result;
+  }
+
+
+  const storeMP3File = async (uri) => {
+    try {
+      const response = await fetch(global.recordedURI_cultivar);
+      const blob = await response.blob();
+      let path = 'mp3/' + global.uid + '/' + makeid(20) + '.mp3';
+      const reference = firebase.storage().ref(path);
+      await reference.put(blob);
+      console.log('MP3 file stored successfully');
+    } catch (error) {
+      console.error('Error storing MP3 file:', error);
+    }
+  };
+
+  const uploadAudio = async (dat) => {
+    const blob = await new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.onload = function() {
+        resolve(xhr.response);
+      };
+      xhr.onerror = function() {
+        reject(new TypeError('Network request failed'));
+      };
+      xhr.responseType = 'blob';
+      xhr.open('GET', global.recordedURI_cultivar, true);
+      xhr.send(null);
+    })
+
+    console.log(dat)
+    console.log(global.recordedURI_cultivar)
+    let path = 'mp3/' + global.uid + '/' + makeid(20) + '.mp3';
+    const ref = firebase.storage().ref(path)
+    const snapshot = ref.put(blob)
+    snapshot.on(firebase.storage.TaskEvent.STATE_CHANGED,
+      ()=>{
+        setUploading(true)
+      },
+      (error) => {
+        setUploading(false)
+        console.log(error)
+        blob.close()
+        return 
+      },
+      () => {
+        snapshot.snapshot.ref.getDownloadURL().then((url) => {
+          setUploading(false)
+        
+          // global.audioURLs = global.audioURLs.concat("\n\n", url);
+
+          console.log("Download URL: ", url)
+          blob.close()
+          return url
+        })
+      }
+      )
+  };
+
   // navigation to next page
   const handleNavigation = () => {
     if (isCompleted) {
@@ -162,6 +236,7 @@ function InputScreen(props) {
 
       global.crop = inputFormState.selectedChoice
       global.cultivar = inputFormState.inputValues.cultivar
+      uploadAudio(global.cultivar)
       global.controlMethods = inputFormState.inputValues.controlMethods
       global.hotspotDescription = inputFormState.inputValues.hotspotDescription
       global.otherNotes = inputFormState.inputValues.otherNotes
@@ -193,8 +268,34 @@ function InputScreen(props) {
             <View style={styles.horizontalAlignment}>
               <Text style={styles.sectionTitles}>Crops</Text>
               {/* Use Previous Button */}
-              
+              <TouchableOpacity
+                onPress={handleRetainedInformation}
+                style={
+                  hasRetainedInformation
+                    ? {
+                        ...styles.usePreviousContainer,
+                        ...styles.enabledPrevious,
+                      }
+                    : {
+                        ...styles.usePreviousContainer,
+                        ...styles.disabledPrevious,
+                      }
+                }
+                disabled={!hasRetainedInformation}
+                //could add disabled prop and style changes here
+              >
+                <Text
+                  style={
+                    hasRetainedInformation
+                      ? { color: Colors.white }
+                      : { color: Colors.primaryGreen }
+                  }
+                >
+                  Use Previous
+                </Text>
+              </TouchableOpacity>
             </View>
+
             <MultipleChoiceButton
               id={'soybeans'}
               title={'Soybeans'}

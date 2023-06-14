@@ -16,6 +16,7 @@ export default class Signup extends Component {
       displayName: '',
       email: '', 
       password: '',
+      confirmPassword: '',
       isLoading: false
     }
   }
@@ -27,7 +28,10 @@ export default class Signup extends Component {
   registerUser = () => {
     if(this.state.email === '' && this.state.password === '') {
       Alert.alert('Enter details to sign up!')
-    } else {
+    }
+    else if (this.state.password != this.state.confirmPassword) {
+      Alert.alert('Passwords do not match!')
+    } else { 
       this.setState({
         isLoading: true,
       })
@@ -45,7 +49,8 @@ export default class Signup extends Component {
           isLoading: false,
           displayName: '',
           email: '', 
-          password: ''
+          password: '',
+          confirmPassword: ''
         })
         this.props.navigation.navigate('Login')
       })
@@ -94,7 +99,15 @@ export default class Signup extends Component {
           onChangeText={(val) => this.updateInputVal(val, 'password')}
           maxLength={15}
           secureTextEntry={true}
-        />   
+        />
+        <TextInput
+          style={styles.inputStyle}
+          placeholder="Confirm Password"
+          value={this.state.confirmPassword}
+          onChangeText={(val) => this.updateInputVal(val, 'confirmPassword')}
+          maxLength={15}
+          secureTextEntry={true}
+        />      
         <Button
           color="#3740FE"
           title="Register"

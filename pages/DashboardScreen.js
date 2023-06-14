@@ -43,6 +43,7 @@ export default class Dashboard extends Component {
     global.hotspotDescription = ''
     global.otherNotes = ''
     global.imageURLs = ''
+    global.recordedURI_cultivar = ''
     
     global.uid = this.state.uid
 

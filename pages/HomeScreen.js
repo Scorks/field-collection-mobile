@@ -23,6 +23,7 @@ function HomeScreen({ navigation }) { // navigation prop is passed in to every s
     global.hotspotDescription = ''
     global.otherNotes = ''
     global.imageURLs = ''
+    global.recordedURI_cultivar = ''
 
     navigation.navigate('BarcodeScanner')
   }

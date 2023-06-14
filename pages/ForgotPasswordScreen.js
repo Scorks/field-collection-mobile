@@ -1,5 +1,5 @@
 import React, { Component } from 'react'
-import { Text, View, Alert, TextInput, Button } from 'react-native'
+import { Text, View, Alert, TextInput, Button, StyleSheet } from 'react-native'
 import firebase from '../database/firebase';
 
 class ForgotPassword extends Component {
@@ -34,7 +34,8 @@ class ForgotPassword extends Component {
   render() {
     return (
       <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-        <TextInput style={{marginBottom: 20}}
+        <TextInput
+          style={styles.input}
           placeholder="Enter your email here..."
           value={this.state.email}
           onChangeText={(val) => this.updateInputVal(val, 'email')}
@@ -50,5 +51,14 @@ class ForgotPassword extends Component {
   }
 }
 
+const styles = StyleSheet.create({
+  input: {
+    marginBottom: 20,
+    borderWidth: 1,
+    borderColor: 'gray',
+    padding: 10,
+    borderRadius: 5,
+  },
+});
 
 export default ForgotPassword

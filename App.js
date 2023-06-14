@@ -43,7 +43,7 @@ export default function App() {
         <Stack.Screen name="Registration" component={RegistrationScreen} />
         <Stack.Screen name="Login" component={LoginScreen} />
         <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
-        <Stack.Screen name="Dashboard" component={DashboardScreen} />
+        <Stack.Screen name="Dashboard" component={DashboardScreen} options={{ gestureEnabled: false, headerShown: true, headerLeft: () => <></>, }} />
         <Stack.Screen name="Options" component={OptionsScreen} />
         <Stack.Screen name="Home" component={HomeScreen} />
         <Stack.Screen name="BarcodeScanner" component={BarcodeScannerScreen} />

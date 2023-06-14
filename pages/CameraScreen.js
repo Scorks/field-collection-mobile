@@ -121,7 +121,7 @@ function CameraScreen(props) {
         quality: 1,
       });
 
-      if (!result.cancelled) {
+      if (!result.canceled) {
         setImageRoll([...imageRoll, result.uri]);
         uploadImage(result.uri);
       }
@@ -181,7 +181,7 @@ function CameraScreen(props) {
         
           global.imageURLs = global.imageURLs.concat("\n\n", url);
 
-          console.log("Download URL: ", url)
+          // console.log("Download URL: ", url)
           blob.close()
           return url
         })

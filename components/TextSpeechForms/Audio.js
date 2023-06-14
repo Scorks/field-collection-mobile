@@ -15,6 +15,28 @@ function AudioInput(props) {
   const [isRecording, setIsRecording] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
 
+  const recordingSettings = {
+    android: {
+      extension: ".mp3",
+      outputFormat: Audio.RECORDING_OPTION_ANDROID_OUTPUT_FORMAT_MPEG_4,
+      audioEncoder: Audio.RECORDING_OPTION_ANDROID_AUDIO_ENCODER_AAC,
+      sampleRate: 44100,
+      numberOfChannels: 2,
+      bitRate: 128000,
+    },
+    ios: {
+      extension: ".mp3",
+      outputFormat: Audio.RECORDING_OPTION_IOS_OUTPUT_FORMAT_MPEG4AAC,
+      audioQuality: Audio.RECORDING_OPTION_IOS_AUDIO_QUALITY_MIN,
+      sampleRate: 44100,
+      numberOfChannels: 2,
+      bitRate: 128000,
+      linearPCMBitDepth: 16,
+      linearPCMIsBigEndian: false,
+      linearPCMIsFloat: false,
+    },
+  };
+
   //timer states
   const [secondsTimer, setSecondsTimer] = useState(0);
   const [minutesTimer, setMinuteTimer] = useState(0);
@@ -48,10 +70,12 @@ function AudioInput(props) {
   };
 
   const startRecording = async () => {
+    console.log('recording')
     if (AudioPerm === true) {
       try {
         await recording.prepareToRecordAsync(
-          Audio.RECORDING_OPTIONS_PRESET_HIGH_QUALITY
+          recordingSettings
+          //Audio.RECORDING_OPTIONS_PRESET_HIGH_QUALITY
         );
         await recording.startAsync();
         setSecondsTimer(0);
@@ -72,6 +96,8 @@ function AudioInput(props) {
       console.log('stop recording' + status.durationMillis);
       setAudioLength(status.durationMillis / 1000); //here is the length in seconds
       setRecordedURI(result); // Here is the URI
+      global.recordedURI_cultivar = result
+      console.log(result)
       setIsRecording(false);
 
       console.log('Recording stopped and stored at', result);
